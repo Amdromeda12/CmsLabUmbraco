@@ -1,0 +1,15 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@using Umbraco.Cms.Core.Models.PublishedContent
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Service>
+
+@{
+    Layout = "master.cshtml";
+}
+
+@{
+    var value = Model.Value<int>("slider");
+}
+
+<div>
+    Value: <span id="sliderValue">@value</span>
+</div>

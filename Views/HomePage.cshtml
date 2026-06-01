@@ -1,0 +1,29 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@using Umbraco.Cms.Core.Models.PublishedContent
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Home>
+
+@{
+	Layout = "master.cshtml";
+}
+
+@{
+	IPublishedContent? image = Model.Value<IPublishedContent>("Pic");
+	var values = Model.Value<IEnumerable<string>>("List");
+
+}
+
+
+<div style="display:flex; gap:20px; align-items:center;">
+	<h1>@Model.Titel</h1>
+</div>
+
+<h3>@Model.Bread</h3>
+
+<div style="display:flex; gap:20px; align-items:center;">
+	<img src="@image.Url()" alt="@image.Name" style="max-width:50%; height:auto;" />
+	@foreach (var item in values)
+	{
+		<li>@item</li>
+	}
+
+</div>
